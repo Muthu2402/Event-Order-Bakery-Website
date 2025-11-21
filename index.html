@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Sri Krishna Bakery</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sri Krishna Bakery - Freshly baked cakes, puffs, and sweets for all events. Diwali offers and event catering available.">
+  <meta name="keywords" content="Bakery, Sweets, Puffs, Cakes, Snacks, Sri Krishna Bakery, Coimbatore">
+  <meta name="author" content="Muthuprakash">
+  <link rel="icon" type="image/x-icon" href="images/logo.jpg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"
+        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
+        crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+  /* General Body Styling */
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, rgb(71, 64, 64), rgb(109, 139, 138));
+    color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+  }
+
+  /* Navbar */
+  .navbar {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  .navbar-brand {
+    font-weight: bold;
+    font-size: 28px;
+    color: #ffcc00 !important;
+  }
+  .nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+  .nav-link:hover {
+    color: #ffcc00 !important;
+  }
+
+  /* Home Section */
+  #home {
+    text-align: center;
+    padding: 60px 10px;
+    background: url('images/banner.jpg') no-repeat center center/cover;
+    color: white;
+  }
+  #home h1 {
+    font-size: 60px;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px #000;
+  }
+  #home pre {
+    background-color: rgba(165, 42, 42, 0.8);
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  /* About Section */
+  #about .jumbotron {
+    background-color: #fff3cd;
+    border: 2px solid #ffeeba;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    padding: 60px;
+  }
+
+  /* Carousel Styling */
+  #product {
+    padding: 60px;
+  }
+  .carousel-inner img {
+    width: 100%;
+    height: 400px;
+    border-radius: 10px;
+  }
+  .carousel-caption h5 {
+    background-color: rgba(0,0,0,0.6);
+    padding: 10px;
+    border-radius: 5px;
+  }
+  .carousel-control-prev, .carousel-control-next {
+    width: 5%;
+    top: 40%;
+  }
+  .carousel-item img:hover {
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.6);
+  }
+
+  /* Ingredients Section */
+  #ingridients h1 {
+    margin-bottom: 60px;
+    color: black;
+  }
+  .card {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    height: 200px;
+    background-color: orange;
+  }
+  .card:hover {
+    transform: scale(1.05);
+  }
+  .card-img-top {
+    border-radius: 8px;
+  }
+
+  /* Order Form */
+  #Form {
+    background-color: rgb(240, 206, 11);
+    margin-top: 30px;
+    padding: 60px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  }
+  #Form legend {
+    font-size: 32px;
+    color:black;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  .form-control:focus {
+    border-color: #ffcc00;
+    box-shadow: 0 0 5px #ffcc00;
+  }
+  .btn-danger {
+    background-color: #ff4d4d;
+    border: none;
+    transition: background-color 0.3s ease;
+  }
+  .btn-danger:hover {
+    background-color: #e60000;
+  }
+
+  /* Validation Feedback */
+  .error {
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+  }
+
+  /* Footer */
+  footer {
+    background-color: #343a40;
+    color: #fff;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 16px;
+    text-align: center;
+  }
+  footer a {
+    color: white;
+    margin: 0 10px;
+  }
+  footer a:hover {
+    color: #ffeeba;
+  }
+
+  /* Floating WhatsApp Button */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    font-size: 30px;
+    padding: 10px 15px;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    z-index: 1000;
+  }
+
+  h1, h2, legend {
+    animation: fadeIn 1.5s ease-in-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  </style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-md bg-dark navbar-dark rounded sticky-top">
+  <a class="navbar-brand" href="#">Sri Krishna Bakery</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="collapsibleNavbar">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="#product">Products</a></li>
+      <li class="nav-item"><a class="nav-link" href="#ingridients">Ingredients</a></li>
+      <li class="nav-item"><a class="nav-link" href="#order">Order</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Home -->
+<div class="container-fluid" id="home">
+  <marquee><p>!!!Best Offer!! Event Order Gets 40% Offer!! Diwali Special Offer!! Buy 2kg sweets & get 1kg Snacks Free!!!!</p></marquee>
+  <h1>Sri Krishna <br>Bakery</h1>
+  <pre>!!Your Family Function is Celebrated As Our Function!!</pre>
+</div>
+
+<!-- About -->
+<div class="container-fluid" id="about">
+  <div class="jumbotron text-center rounded text-dark">
+    <h2>About Our Bakery</h2>
+    <button type="button" class="btn btn-success" data-toggle="collapse" data-target="#butt">Click Here</button>
+    <div id="butt" class="collapse">
+      <p>
+        At Sri Krishna Bakery, we are passionate about turning simple ingredients into unforgettable moments.
+        Located in the heart of our vibrant community, we pride ourselves on crafting fresh, handmade breads,
+        pastries, and cakes every single day. From classic sourdough to decadent chocolate tortes, our menu
+        reflects a commitment to locally sourced ingredients and time-honored baking techniques.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Products -->
+<div class="container-fluid" id="product">
+  <h1 style="color:black;">Our Event Products</h1>
+  <div id="carouselExampleCaptions" class="carousel slide" data-ride="carousel" data-interval="15000">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="img/puffs1.jpg" class="d-block w-100" alt="Puffs">
+        <div class="carousel-caption"><h5>1. Puffs</h5></div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/samosa.jpg" class="d-block w-100" alt="Samosa">
+        <div class="carousel-caption"><h5>2. Samosa</h5></div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/piece-cake.jpg" class="d-block w-100" alt="Piece Cake">
+        <div class="carousel-caption"><h5>3. Piece Cake</h5></div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/cookies.jpg" class="d-block w-100" alt="Cookies">
+        <div class="carousel-caption"><h5>4. Cookies</h5></div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/cool drinks.jpg" class="d-block w-100" alt="Cool Drinks">
+        <div class="carousel-caption"><h5>5. Cool Drinks</h5></div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/tea.jpg" class="d-block w-100" alt="Tea">
+        <div class="carousel-caption"><h5>6. Tea</h5></div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/coffee.jpg" class="d-block w-100" alt="Coffee">
+        <div class="carousel-caption"><h5>7. Coffee</h5></div>
+      </div>
+    </div>
+    <a class="carousel-control-prev" href="#carouselExampleCaptions" role="button" data-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </a>
+    <a class="carousel-control-next" href="#carouselExampleCaptions" role="button" data-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </a>
+  </div>
+</div>
+
+<!-- Ingredients -->
+<div class="container-fluid" id="ingridients">
+  <h1>Ingredients Used</h1>
+  <div class="row text-center">
+    <div class="col-sm-2"><div class="card"><img class="card-img-top" src="images/flour.jpg"><div class="card-body"><p>Flour - Foundation of Baking</p></div></div></div>
+    <div class="col-sm-2"><div class="card"><img class="card-img-top" src="images/milk1.jpg"><div class="card-body"><p>Milk - Liquid Component</p></div></div></div>
+    <div class="col-sm-2"><div class="card"><img class="card-img-top" src="images/butter.jpg"><div class="card-body"><p>Butter - Flavor Enhancer</p></div></div></div>
+    <div class="col-sm-2"><div class="card"><img class="card-img-top" src="images/sugar1.jpg"><div class="card-body"><p>Sugar - The Sweetener</p></div></div></div>
+    <div class="col-sm-2"><div class="card"><img class="card-img-top" src="images/salt.jfif"><div class="card-body"><p>Salt - Flavor Balancer</p></div></div></div>
+    <div class="col-sm-2"><div class="card"><img class="card-img-top" src="images/egg.jpg"><div class="card-body"><p>Egg - Binding Agent</p></div></div></div>
+  </div>
+</div>
+
+<!-- Order Form -->
+<div class="container-fluid" id="order">
+  <form id="Form">
+    <legend style="text-align:center;">ORDER PLEASE</legend>
+
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label>Name:</label>
+        <input type="text" class="form-control" id="inputName" placeholder="Enter your name">
+        <div class="error"></div>
+      </div>
+      <div class="form-group col-md-6">
+        <label>Phone No:</label>
+        <input type="tel" class="form-control" id="inputPhoneNo" placeholder="10-digit number" maxlength="10">
+        <div class="error"></div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Address:</label>
+      <input type="text" class="form-control" id="inputAddress" placeholder="Enter address">
+      <div class="error"></div>
+    </div>
+
+    <a href="Packages_List.pdf" class="btn btn-light rounded-pill" target="_blank">Package List</a><br><br>
+
+    <label>Package Wanted:</label>
+    <select class="form-control" id="select">
+      <option value="">Select Package</option>
+      <option value="120">Normal Package - ₹120 per person</option>
+      <option value="200">Mega Package - ₹200 per person</option>
+    </select>
+    <div class="error"></div><br>
+
+    <div class="form-group">
+      <label>Person's Count:</label>
+      <input type="number" class="form-control" id="InputPersonCount" placeholder="No of persons" min="1">
+      <div class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Total Amount:</label>
+      <input type="text" id="totalAmount" class="form-control font-weight-bold" readonly placeholder="₹0">
+    </div>
+
+    <label>Payment Method:</label><br>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="payment" id="cod" value="COD">
+      <label class="form-check-label" for="cod">Cash On Delivery</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="payment" id="upi" value="UPI">
+      <label class="form-check-label" for="upi"><a href="qr.html" target="_blank">UPI Payment</a></label>
+    </div>
+    <div class="error"></div><br>
+
+    <button type="submit" class="btn btn-danger rounded-pill">Order Here</button>
+  </form>
+</div>
+<!-- Footer -->
+<footer>
+  <p>Copyright © 2025 Sri Krishna Bakery | Designed by Muthu.</p>
+  <div>
+    <a href="https://www.instagram.com/" target="_blank"><i class="bi bi-instagram"></i></a>
+    <a href="https://www.facebook.com/" target="_blank"><i class="bi bi-facebook"></i></a>
+    <a href="https://www.twitter.com/" target="_blank"><i class="bi bi-twitter"></i></a>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/919876543210" target="_blank" class="whatsapp-float">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
+        integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
+        crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+        crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js"
+        integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
+        crossorigin="anonymous"></script>
+
+<!-- Validation Script -->
+<script>
+   // Live calculator
+const pkgSelect = document.getElementById('select');
+const personInput = document.getElementById('InputPersonCount');
+const totalField = document.getElementById('totalAmount');
+
+function calculateTotal() {
+  const price = parseInt(pkgSelect.value) || 0;
+  const count = parseInt(personInput.value) || 0;
+  const total = price * count;
+  totalField.value = `₹${total}`;
+}
+
+// Event listeners
+pkgSelect.addEventListener('change', calculateTotal);
+personInput.addEventListener('input', calculateTotal);
+
+// Validation on submit
+document.getElementById('Form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  let valid = true;
+  document.querySelectorAll('.error').forEach(el => el.textContent = "");
+
+  const name = document.getElementById('inputName');
+  const phone = document.getElementById('inputPhoneNo');
+  const pkg = pkgSelect;
+  const count = personInput;
+  const payment = document.querySelector('input[name="payment"]:checked');
+
+  if (name.value.trim() === "") {
+    name.nextElementSibling.textContent = "Name is required";
+    valid = false;
+  }
+  if (!/^\d{10}$/.test(phone.value)) {
+    phone.nextElementSibling.textContent = "Enter valid 10-digit phone number";
+    valid = false;
+  }
+  if (pkg.value === "") {
+    pkg.nextElementSibling.textContent = "Select a package";
+    valid = false;
+  }
+  if (count.value <= 0) {
+    count.nextElementSibling.textContent = "Enter valid count";
+    valid = false;
+  }
+  if (!payment) {
+    document.querySelector('input[name="payment"]').parentNode.nextElementSibling.textContent = "Select payment method";
+    valid = false;
+  }
+
+  if (valid) {
+    alert(`🎉 Order placed successfully!\nTotal Amount: ${totalField.value}`);
+    this.reset();
+    totalField.value = "₹0";
+  }
+});
+
+</script>
+</body>
+</html>
